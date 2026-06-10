@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>本管理一覧</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+</head>
+
+<body class="container">
+	<h1 class="display-4 mb-4" th:text="${title1}"></h1>
+	<p th:text="${msg}"></p>
+
+	<form method="post" th:action="@{/}" th:object="${formModel}">
+		<div class="mb-3">
+			<label for="name" class="form-label">Title</label> <input type="text"
+				class="form-control" th:field="*{title}" />
+			<div class="text-danger" th:if="${#fields.hasErrors('title')}"
+				th:errors="*{title}"></div>
+			<!-- エラーメッセージ表示 -->
+		</div>
+
+		<div class="mb-3">
+			<label for="name" class="form-label">Category</label> <input
+				type="text" class="form-control" th:field="*{category}" />
+			<div class="text-danger" th:if="${#fields.hasErrors('category')}"
+				th:errors="*{category}"></div>
+		</div>
+
+		<div class="mb-3">
+			<label for="name" class="form-label">Price</label> <input
+				type="number" class="form-control" th:field="*{price}" />
+			<div class="text-danger" th:if="${#fields.hasErrors('price')}"
+				th:errors="*{price}"></div>
+		</div>
+
+		<div class="mb-3">
+			<label for="name" class="form-label">Stock</label> <input
+				type="number" class="form-control" th:field="*{stock}" />
+			<div class="text-danger" th:if="${#fields.hasErrors('stock')}"
+				th:errors="*{stock}"></div>
+		</div>
+
+		<div class="mb-3">
+			<label for="name" class="form-label">RegisterDate</label> <input
+				type="date" class="form-control" th:field="*{registerDate}"
+				th:errorclass="err" />
+		</div>
+
+		<input type="submit" class="btn btn-primary" value="Create" />
+	</form>
+
+	<table class="table table-striped table-hover"><!-- Bootstrapで見やすくする -->
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Book_Title</th>
+				<th>Category</th>
+				<th>Price</th>
+				<th>Stock</th>
+				<th>RegisterDate</th>
+				<th>Operation</th>
+			</tr>
+		</thead>
+
+		<!-- stock 表示部分 -->
+		<tbody>
+			<tr th:each="book : ${books}">
+				<td th:text="${book.id}"></td>
+				<td th:text="${book.title}"></td>
+				<td th:text="${book.category}"></td>
+				<td th:text="${book.price}"></td>
+				<!-- <td th:text="${book.stock}"></td> -->
+				
+				<td><!-- 在庫切れ表示 -->
+					<span th:if="${book.stock == 0}" class="badge bg-danger">在庫切れ</span>
+					<span th:if="${book.stock > 0}" th:text="${book.stock}"></span>
+				</td>
+				<td th:text="${book.registerDate}"></td>
+
+				<td>
+					<a th:href="@{/edit/{id}(id=${book.id})}" class="btn btn-warning btn-sm">Edit</a> 
+					<a th:href="@{/delete/{id}(id=${book.id})}" class="btn btn-danger btn-sm" onclick="return confirm('本当に削除しますか？');">Delete</a>
+					<!-- onclickは削除前に確認 -->
+				</td>
+			</tr>
+		</tbody>
+
+	</table>
+</body>
+
+</html>
