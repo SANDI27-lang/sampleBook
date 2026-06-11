@@ -42,8 +42,9 @@ public class Book {
 	private Integer stock;
 
 	@DateTimeFormat(pattern = "yyyy-MM-dd")
-	@Column(name = "register_date")
+	@Column(name = "register_date")//DBにはregister_dateなっているため
 	private LocalDate registerDate;
+	
 
 	// getter・setter
 	public Long getId() {
